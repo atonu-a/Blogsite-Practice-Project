@@ -13,3 +13,11 @@ class Post(TimeStampMixin):
     def __str__(self) -> str:
         return f"{self.title}"
 
+
+class Comment(TimeStampMixin):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comments")
+    commenter = models.ForeignKey(User, on_delete=models.CASCADE, related_name="commented")
+    comment_msg = models.TextField()
+    
+    def __str__(self) -> str:
+        return f"{self.commenter.username} -> {self.comment_msg}"
